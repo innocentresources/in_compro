@@ -115,25 +115,10 @@ export default async function HomePage() {
                 long-term value for communities and stakeholders.
               </p>
             </div>
-            <p
-              style={{
-                marginTop: 32,
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "16px 32px",
-              }}
-            >
+            <p style={{ marginTop: 32 }}>
               <Link href="/company" className="link-arrow">
                 Read the company overview <span aria-hidden>→</span>
               </Link>
-              <a
-                href="/company-profile.pdf"
-                className="link-arrow"
-                target="_blank"
-                rel="noopener"
-              >
-                Company profile (PDF) <span aria-hidden>↓</span>
-              </a>
             </p>
           </div>
         </div>
