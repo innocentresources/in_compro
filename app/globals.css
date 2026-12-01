@@ -1206,3 +1206,14 @@ img {
   color: var(--text);
   border-bottom: 1px solid var(--brass);
 }
+
+/* Home strip uses h3 for card titles (the section title is the h2) */
+.post h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+.post h3 a:hover {
+  color: var(--brass-dark);
+}
