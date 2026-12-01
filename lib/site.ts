@@ -48,4 +48,5 @@ export const contact = {
   email: "Info@InnocentResources.com",
   hotline: "+27 79 919 0205",
   hotlineTel: "+27799190205",
+  linkedin: "https://www.linkedin.com/company/innocent-resources-corporation/",
 };

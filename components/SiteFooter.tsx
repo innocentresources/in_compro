@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contact } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -49,6 +50,11 @@ export default function SiteFooter() {
               <li>
                 Site safety hotline:{" "}
                 <a href="tel:+27799190205">+27 79 919 0205</a>
+              </li>
+              <li>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>

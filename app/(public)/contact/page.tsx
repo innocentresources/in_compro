@@ -42,6 +42,18 @@ export default function ContactPage() {
                   <a href={`tel:${contact.hotlineTel}`}>{contact.hotline}</a>
                 </dd>
               </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a
+                    href={contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Innocent Resources Corporation
+                  </a>
+                </dd>
+              </div>
             </dl>
           </div>
 
