@@ -1196,3 +1196,13 @@ img {
   display: flex;
   gap: 22px;
 }
+
+.form-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.form-note a {
+  color: var(--text);
+  border-bottom: 1px solid var(--brass);
+}
