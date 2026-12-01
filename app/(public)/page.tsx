@@ -2,6 +2,7 @@ import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { jurisdictions } from "@/lib/site";
+import AfricaMap from "@/components/AfricaMap";
 import { getPublishedInsights, labelFor } from "@/lib/getInsights";
 
 // Insights come from the database; refresh the Home page every 5 minutes.
@@ -147,15 +148,18 @@ export default async function HomePage() {
       {/* Portfolio */}
       <section className="section">
         <div className="wrap">
-          <div className="reveal">
-            <span className="eyebrow">Portfolio</span>
-            <h2 className="h2" style={{ maxWidth: "22ch" }}>
-              Five jurisdictions.
-            </h2>
-            <p className="lede">
-              The company is active across Africa. Commodities
-              in focus are shown for each country.
-            </p>
+          <div className="split">
+            <div className="reveal">
+              <span className="eyebrow">Portfolio</span>
+              <h2 className="h2" style={{ maxWidth: "22ch" }}>
+                Five jurisdictions.
+              </h2>
+              <p className="lede">
+                The company is active across Africa. Commodities
+                in focus are shown for each country.
+              </p>
+            </div>
+            <AfricaMap className="reveal" />
           </div>
 
           <div className="juris-grid reveal">

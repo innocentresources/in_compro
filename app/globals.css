@@ -1217,3 +1217,42 @@ img {
 .post h3 a:hover {
   color: var(--brass-dark);
 }
+
+/* ---------- Africa map ---------- */
+.africa-map {
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 340px);
+}
+.africa-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.africa-map .am-off {
+  fill: #dcdcdc;
+  stroke: var(--ivory);
+  stroke-width: 0.8;
+}
+.africa-map .am-on {
+  fill: var(--ink);
+  stroke: var(--ivory);
+  stroke-width: 0.8;
+}
+.africa-map figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+@media (max-width: 899px) {
+  .africa-map {
+    justify-self: start;
+    width: min(100%, 320px);
+  }
+  .africa-map figcaption {
+    text-align: left;
+  }
+}
