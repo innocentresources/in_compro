@@ -1,7 +1,7 @@
 import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { jurisdictions } from "@/lib/site";
+import JurisdictionGrid from "@/components/JurisdictionGrid";
 import AfricaMap from "@/components/AfricaMap";
 import { getPublishedInsights, labelFor } from "@/lib/getInsights";
 
@@ -177,24 +177,7 @@ export default async function HomePage() {
             <AfricaMap className="reveal" />
           </div>
 
-          <div className="juris-grid reveal">
-            {jurisdictions.map((j) => (
-              <article className="juris" key={j.country}>
-                <div className="juris-head">
-                  <div className="country">{j.country}</div>
-                </div>
-                <div className="juris-body">
-                  <div className="chips" style={{ marginTop: 0 }}>
-                    {j.commodities.map((c) => (
-                      <span className="chip" key={c}>
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <JurisdictionGrid />
 
           <p style={{ marginTop: 32 }} className="reveal">
             <Link href="/projects" className="link-arrow">

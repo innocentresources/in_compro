@@ -6,28 +6,35 @@
 export type Jurisdiction = {
   country: string;
   commodities: string[];
+  /** Three principal colours of the national flag, in display order. */
+  flag: [string, string, string];
 };
 
 export const jurisdictions: Jurisdiction[] = [
   {
     country: "Namibia",
     commodities: ["Base metals", "Precious metals / rare earths"],
+    flag: ["#003580", "#D21034", "#009543"],
   },
   {
     country: "South Africa",
     commodities: ["Chrome", "Platinum group metals"],
+    flag: ["#E03C31", "#007749", "#001489"],
   },
   {
     country: "Botswana",
     commodities: ["Precious stones"],
+    flag: ["#75AADB", "#000000", "#FFFFFF"],
   },
   {
     country: "Rwanda",
     commodities: ["Critical minerals", "3Ts"],
+    flag: ["#00A1DE", "#FAD201", "#20603D"],
   },
   {
     country: "Malawi",
     commodities: ["Critical minerals", "Rare earth elements"],
+    flag: ["#000000", "#CE1126", "#339E35"],
   },
 ];
 

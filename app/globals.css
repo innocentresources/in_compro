@@ -1247,3 +1247,13 @@ img {
     text-align: left;
   }
 }
+
+/* ---------- Flag band on jurisdiction cards ---------- */
+.flag-band {
+  display: flex;
+  height: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.flag-band span {
+  flex: 1;
+}
