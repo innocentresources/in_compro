@@ -1160,3 +1160,39 @@ img {
     grid-column: span 3;
   }
 }
+
+/* ---------- Legal pages ---------- */
+.legal .updated {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.legal h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 44px;
+}
+.legal p,
+.legal li {
+  color: var(--muted);
+  margin-top: 14px;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.legal strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.legal a {
+  color: var(--text);
+  border-bottom: 1px solid var(--brass);
+}
+
+.footer-legal {
+  display: flex;
+  gap: 22px;
+}

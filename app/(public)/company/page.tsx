@@ -110,6 +110,11 @@ export default function CompanyPage() {
               </p>
             </div>
           </div>
+          <p style={{ marginTop: 32 }} className="reveal">
+            <Link href="/governance" className="link-arrow">
+              How the company works <span aria-hidden>→</span>
+            </Link>
+          </p>
         </div>
       </section>
 

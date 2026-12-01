@@ -25,6 +25,7 @@ export default function SiteFooter() {
               <li><Link href="/company">Company</Link></li>
               <li><Link href="/projects">Projects</Link></li>
               <li><Link href="/sustainability">Sustainability</Link></li>
+              <li><Link href="/governance">Governance</Link></li>
               <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/insights">Insights</Link></li>
               <li><Link href="/contact">Contact</Link></li>
@@ -52,6 +53,10 @@ export default function SiteFooter() {
           <span>
             © {new Date().getFullYear()} Innocent Resources Corporation Limited.
             All rights reserved.
+          </span>
+          <span className="footer-legal">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </span>
         </div>
       </div>
