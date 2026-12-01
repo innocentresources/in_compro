@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
 const topics = [
@@ -76,10 +75,6 @@ export default function ContactForm() {
       <button type="submit" className="btn">
         Send message
       </button>
-      <p className="form-note">
-        We use your details only to respond. See our{" "}
-        <Link href="/privacy">privacy policy</Link>.
-      </p>
     </form>
   );
 }
