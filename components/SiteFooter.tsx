@@ -28,6 +28,11 @@ export default function SiteFooter() {
               <li><Link href="/governance">Governance</Link></li>
               <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/insights">Insights</Link></li>
+              <li>
+                <a href="/company-profile.pdf" target="_blank" rel="noopener">
+                  Company profile (PDF)
+                </a>
+              </li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
