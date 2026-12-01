@@ -43,15 +43,13 @@ export default function CareersPage() {
         <div className="wrap split top">
           <div className="reveal">
             <span className="eyebrow">How to apply</span>
-            <h2 className="h2">No open roles are listed at present.</h2>
+            <h2 className="h2">Send us your details.</h2>
           </div>
           <div className="reveal">
             <div className="prose">
               <p>
-                We do not currently advertise vacancies on this site. If your
-                background fits one of the areas below, you are welcome to send
-                a short introduction and your CV. Applications are reviewed as
-                needs arise.
+                If your background fits one of the areas below, you are welcome to
+                send a short introduction and your CV.
               </p>
             </div>
             <p style={{ marginTop: 32 }}>

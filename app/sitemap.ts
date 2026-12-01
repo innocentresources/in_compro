@@ -10,9 +10,11 @@ const pages = [
   "/company",
   "/projects",
   "/sustainability",
+  "/governance",
   "/careers",
   "/insights",
   "/contact",
+  "/terms",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -55,6 +55,7 @@ const organization = {
   url: siteUrl,
   logo: `${siteUrl}/logo-black.svg`,
   email: contact.email,
+  sameAs: [contact.linkedin],
   address: {
     "@type": "PostalAddress",
     streetAddress: "101 Katherine Street",

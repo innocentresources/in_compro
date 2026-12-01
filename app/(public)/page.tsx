@@ -1,7 +1,18 @@
 import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { jurisdictions } from "@/lib/site";
+import JurisdictionGrid from "@/components/JurisdictionGrid";
+import AfricaMap from "@/components/AfricaMap";
+import { getPublishedInsights, labelFor } from "@/lib/getInsights";
+
+// Insights come from the database; refresh the Home page every 5 minutes.
+export const revalidate = 300;
+
+const dateFmt = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 export const metadata: Metadata = {
   title: "Mineral development in Africa",
@@ -26,7 +37,9 @@ const pillars = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const latest = (await getPublishedInsights()).slice(0, 3);
+
   return (
     <>
       {/* Hero */}
@@ -102,10 +115,25 @@ export default function HomePage() {
                 long-term value for communities and stakeholders.
               </p>
             </div>
-            <p style={{ marginTop: 32 }}>
+            <p
+              style={{
+                marginTop: 32,
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "16px 32px",
+              }}
+            >
               <Link href="/company" className="link-arrow">
                 Read the company overview <span aria-hidden>→</span>
               </Link>
+              <a
+                href="/company-profile.pdf"
+                className="link-arrow"
+                target="_blank"
+                rel="noopener"
+              >
+                Company profile (PDF) <span aria-hidden>↓</span>
+              </a>
             </p>
           </div>
         </div>
@@ -135,35 +163,21 @@ export default function HomePage() {
       {/* Portfolio */}
       <section className="section">
         <div className="wrap">
-          <div className="reveal">
-            <span className="eyebrow">Portfolio</span>
-            <h2 className="h2" style={{ maxWidth: "22ch" }}>
-              Five jurisdictions.
-            </h2>
-            <p className="lede">
-              The company is active across Africa. Commodities
-              in focus are shown for each country.
-            </p>
+          <div className="split">
+            <div className="reveal">
+              <span className="eyebrow">Portfolio</span>
+              <h2 className="h2" style={{ maxWidth: "22ch" }}>
+                Five jurisdictions.
+              </h2>
+              <p className="lede">
+                The company is active across Africa. Commodities
+                in focus are shown for each country.
+              </p>
+            </div>
+            <AfricaMap className="reveal" />
           </div>
 
-          <div className="juris-grid reveal">
-            {jurisdictions.map((j) => (
-              <article className="juris" key={j.country}>
-                <div className="juris-head">
-                  <div className="country">{j.country}</div>
-                </div>
-                <div className="juris-body">
-                  <div className="chips" style={{ marginTop: 0 }}>
-                    {j.commodities.map((c) => (
-                      <span className="chip" key={c}>
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <JurisdictionGrid />
 
           <p style={{ marginTop: 32 }} className="reveal">
             <Link href="/projects" className="link-arrow">
@@ -207,6 +221,45 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* Latest insights */}
+      {latest.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <div className="reveal">
+              <span className="eyebrow">Insights</span>
+              <h2 className="h2">Latest news and updates.</h2>
+            </div>
+            <div className="post-grid reveal">
+              {latest.map((item) => (
+                <article className="post" key={item.slug}>
+                  {item.image && (
+                    <div className="thumb">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.image} alt="" />
+                    </div>
+                  )}
+                  <div className="body">
+                    <span className="cat">{labelFor(item.category)}</span>
+                    <h3>
+                      <Link href={`/insights/${item.slug}`}>{item.title}</Link>
+                    </h3>
+                    <time dateTime={item.date.toISOString()}>
+                      {dateFmt.format(item.date)}
+                    </time>
+                    <p>{item.excerpt}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p style={{ marginTop: 32 }} className="reveal">
+              <Link href="/insights" className="link-arrow">
+                All insights <span aria-hidden>→</span>
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Photo band */}
       <section className="photo-band">

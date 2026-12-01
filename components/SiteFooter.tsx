@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contact } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -25,8 +26,14 @@ export default function SiteFooter() {
               <li><Link href="/company">Company</Link></li>
               <li><Link href="/projects">Projects</Link></li>
               <li><Link href="/sustainability">Sustainability</Link></li>
+              <li><Link href="/governance">Governance</Link></li>
               <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/insights">Insights</Link></li>
+              <li>
+                <a href="/company-profile.pdf" target="_blank" rel="noopener">
+                  Company profile (PDF)
+                </a>
+              </li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
@@ -44,6 +51,11 @@ export default function SiteFooter() {
                 Site safety hotline:{" "}
                 <a href="tel:+27799190205">+27 79 919 0205</a>
               </li>
+              <li>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -52,6 +64,9 @@ export default function SiteFooter() {
           <span>
             © {new Date().getFullYear()} Innocent Resources Corporation Limited.
             All rights reserved.
+          </span>
+          <span className="footer-legal">
+            <Link href="/terms">Terms</Link>
           </span>
         </div>
       </div>

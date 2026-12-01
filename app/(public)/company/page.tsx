@@ -1,7 +1,7 @@
 import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { jurisdictions } from "@/lib/site";
+import JurisdictionGrid from "@/components/JurisdictionGrid";
 
 export const metadata: Metadata = {
   title: "Company overview",
@@ -110,6 +110,11 @@ export default function CompanyPage() {
               </p>
             </div>
           </div>
+          <p style={{ marginTop: 32 }} className="reveal">
+            <Link href="/governance" className="link-arrow">
+              How the company works <span aria-hidden>→</span>
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -124,24 +129,7 @@ export default function CompanyPage() {
               jurisdictions across Africa.
             </p>
           </div>
-          <div className="juris-grid reveal">
-            {jurisdictions.map((j) => (
-              <article className="juris" key={j.country}>
-                <div className="juris-head">
-                  <div className="country">{j.country}</div>
-                </div>
-                <div className="juris-body">
-                  <div className="chips" style={{ marginTop: 0 }}>
-                    {j.commodities.map((c) => (
-                      <span className="chip" key={c}>
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <JurisdictionGrid />
         </div>
       </section>
 

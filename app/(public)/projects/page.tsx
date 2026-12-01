@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { jurisdictions } from "@/lib/site";
+import JurisdictionGrid from "@/components/JurisdictionGrid";
+import AfricaMap from "@/components/AfricaMap";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -38,29 +39,15 @@ export default function ProjectsPage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="reveal">
-            <span className="eyebrow">Portfolio</span>
-            <h2 className="h2">By jurisdiction.</h2>
+          <div className="split">
+            <div className="reveal">
+              <span className="eyebrow">Portfolio</span>
+              <h2 className="h2">By jurisdiction.</h2>
+            </div>
+            <AfricaMap className="reveal" />
           </div>
 
-          <div className="juris-grid reveal">
-            {jurisdictions.map((j) => (
-              <article className="juris" key={j.country}>
-                <div className="juris-head">
-                  <div className="country">{j.country}</div>
-                </div>
-                <div className="juris-body">
-                  <div className="chips" style={{ marginTop: 0 }}>
-                    {j.commodities.map((c) => (
-                      <span className="chip" key={c}>
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <JurisdictionGrid />
         </div>
       </section>
 
