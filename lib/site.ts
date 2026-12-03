@@ -40,7 +40,9 @@ export const jurisdictions: Jurisdiction[] = [
 
 /** Canonical origin for sitemap, robots and share links. */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.innocentresources.com"
+  (process.env.NEXT_PUBLIC_SITE_URL || "https://www.innocentresources.com")
+  // The apex domain redirects to www, so never advertise it.
+  .replace("//innocentresources.com", "//www.innocentresources.com")
 ).replace(/[/]$/, "");
 
 export const contact = {

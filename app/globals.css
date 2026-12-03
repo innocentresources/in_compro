@@ -1257,3 +1257,21 @@ img {
 .flag-band span {
   flex: 1;
 }
+
+/* Card summaries stop at four lines so one long entry cannot stretch the row */
+.post .body > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.disclosure-line {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.on-dark .disclosure-line {
+  color: rgba(255, 255, 255, 0.65);
+}
