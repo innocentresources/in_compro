@@ -17,6 +17,7 @@ const sans = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
   title: {
     default: "Innocent Resources Corporation Limited",
     template: "%s | Innocent Resources",

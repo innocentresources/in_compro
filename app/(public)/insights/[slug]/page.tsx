@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getInsightBySlug, labelFor } from "@/lib/getInsights";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const insight = await getInsightBySlug(slug);
   if (!insight) return { title: "Insight not found" };
-  return { title: insight.title, description: insight.excerpt };
+  const { title, excerpt: description } = insight;
+  const images = [insight.image || "/img/og.jpg"];
+  return {
+    title,
+    description,
+    openGraph: {
+      type: "article",
+      siteName: "Innocent Resources",
+      title,
+      description,
+      publishedTime: insight.date.toISOString(),
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default async function InsightPage({ params }: { params: Params }) {
@@ -23,9 +38,33 @@ export default async function InsightPage({ params }: { params: Params }) {
   const insight = await getInsightBySlug(slug);
   if (!insight) notFound();
 
+  const publisher = {
+    "@type": "Organization",
+    name: "Innocent Resources Corporation Limited",
+    url: siteUrl,
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: insight.title,
+    description: insight.excerpt,
+    datePublished: insight.date.toISOString(),
+    image: new URL(insight.image || "/img/og.jpg", siteUrl).toString(),
+    mainEntityOfPage: `${siteUrl}/insights/${insight.slug}`,
+    author: publisher,
+    publisher,
+  };
+
   return (
     <section className="section">
       <div className="wrap">
+        <script
+          type="application/ld+json"
+          // Escape "<" so post text cannot close the script tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\u003c"),
+          }}
+        />
         <article className="article">
           <Link href="/insights" className="link-arrow">
             <span aria-hidden>←</span> All insights
@@ -47,7 +86,7 @@ export default async function InsightPage({ params }: { params: Params }) {
           {insight.image && (
             <figure className="article-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={insight.image} alt="Copper-stained rock fragments" />
+              <img src={insight.image} alt={insight.title} />
             </figure>
           )}
           <div className="body">{insight.content}</div>
