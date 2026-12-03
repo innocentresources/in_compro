@@ -39,10 +39,15 @@ try {
   const email = (await ask(`Email [${users[0]?.email ?? ""}]: `)) || users[0]?.email;
   if (!email) throw new Error("An email address is required.");
 
-  const password = await ask("New password, 12+ characters (hidden): ", true);
-  if (password.length < 12) throw new Error("Too short. Nothing was changed.");
-  if (password !== (await ask("Type it again (hidden): ", true)))
-    throw new Error("The two did not match. Nothing was changed.");
+  // Ask again on a mistake, so the database address is not needed a second time.
+  let password;
+  for (;;) {
+    password = await ask("New password, 12+ characters (hidden): ", true);
+    if (password.length < 12) console.log("Too short, try again.");
+    else if (password !== (await ask("Type it again (hidden): ", true)))
+      console.log("The two did not match, try again.");
+    else break;
+  }
 
   const passwordHash = await bcrypt.hash(password, 12);
   await prisma.user.upsert({
