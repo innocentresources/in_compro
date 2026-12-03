@@ -6,21 +6,8 @@ import AfricaMap from "@/components/AfricaMap";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "The company's portfolio by jurisdiction, with a clear statement of what is and is not yet published.",
+    "The company's portfolio by jurisdiction and commodity focus.",
 };
-
-const published = [
-  "Jurisdictions of activity",
-  "Commodities of interest",
-];
-
-const notPublished = [
-  "Mineral resource or reserve estimates",
-  "Drilling, sampling or assay results",
-  "Production volumes or revenue",
-  "Licence, permit or approval status",
-  "Named project partners or joint ventures",
-];
 
 export default function ProjectsPage() {
   return (
@@ -31,8 +18,7 @@ export default function ProjectsPage() {
           <h1 className="display">Portfolio across five jurisdictions.</h1>
           <p className="lede">
             An overview of where the company is active and what it is
-            targeting. Figures and results are shown only where the company has
-            published them.
+            targeting.
           </p>
         </div>
       </section>
@@ -48,38 +34,10 @@ export default function ProjectsPage() {
           </div>
 
           <JurisdictionGrid />
-        </div>
-      </section>
 
-      <section className="section paper">
-        <div className="wrap">
-          <div className="reveal">
-            <span className="eyebrow">Disclosure</span>
-            <h2 className="h2">What is and is not published.</h2>
-            <p className="lede">
-              Plans and confirmed results are different things. This page
-              separates them so readers know what the company has and has not
-              disclosed.
-            </p>
-          </div>
-          <div className="grid cols-2 reveal">
-            <div className="cell">
-              <span className="num">Described on this site</span>
-              <ul className="list-clean" style={{ marginTop: 16 }}>
-                {published.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="cell">
-              <span className="num">Not published on this site</span>
-              <ul className="list-clean" style={{ marginTop: 16 }}>
-                {notPublished.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <p className="disclosure-line">
+            This website does not publish resource estimates, exploration results, production or revenue figures.
+          </p>
         </div>
       </section>
 

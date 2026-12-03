@@ -108,8 +108,8 @@ export default async function HomePage() {
           <div className="reveal">
             <div className="prose">
               <p>
-                Innocent Resources Corporation Limited describes itself as an
-                international mining and mineral development enterprise. It
+                Innocent Resources Corporation Limited is an international mining
+                and mineral development enterprise. It
                 advances projects from exploration through to operational
                 deployment, guided by safety, environmental responsibility and
                 long-term value for communities and stakeholders.
@@ -166,7 +166,7 @@ export default async function HomePage() {
 
           <p style={{ marginTop: 32 }} className="reveal">
             <Link href="/projects" className="link-arrow">
-              Project status and disclosure <span aria-hidden>→</span>
+              Explore the portfolio <span aria-hidden>→</span>
             </Link>
           </p>
         </div>
@@ -261,7 +261,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Disclosure + CTA */}
+      {/* Contact */}
       <section className="section dark on-dark">
         <div className="wrap">
           <div className="split wide-left">
@@ -276,12 +276,9 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="notice reveal">
-              <strong>A note on disclosure.</strong> This website describes the
-              company&apos;s focus and plans. It does not publish mineral
-              resource or reserve estimates, production or revenue figures,
-              or exploration results.
-            </div>
+            <p className="disclosure-line reveal">
+              This website does not publish resource estimates, exploration results, production or revenue figures.
+            </p>
           </div>
         </div>
       </section>
