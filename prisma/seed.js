@@ -1,41 +1,57 @@
-import "dotenv/config";
-console.log("SEED FILE LOADED");
-
+// Set or reset an admin password. Nothing secret is stored in this file.
+// Run:  node prisma/seed.js
+import { createInterface } from "node:readline";
+import { Writable } from "node:stream";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
 
-const prisma = new PrismaClient();
-
-async function main() {
-  console.log("SEED MAIN STARTED");
-
-  const email = "admin@insights.local";
-  const password = "admin123";
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  console.log("HASH GENERATED");
-
-  await prisma.user.deleteMany({});
-  console.log("USERS CLEARED");
-
-  await prisma.user.create({
-    data: {
-      name: "Admin",
-      email,
-      passwordHash,
-      role: "ADMIN",
-    },
+let hide = false;
+const out = new Writable({
+  write(chunk, _enc, done) {
+    if (!hide) process.stdout.write(chunk);
+    done();
+  },
+});
+const rl = createInterface({ input: process.stdin, output: out, terminal: true });
+const ask = (question, secret = false) =>
+  new Promise((resolve) => {
+    hide = false;
+    rl.question(question, (answer) => {
+      if (secret) process.stdout.write("\n");
+      hide = false;
+      resolve(answer.trim());
+    });
+    hide = secret;
   });
 
-  console.log("ADMIN USER CREATED");
+let prisma;
+try {
+  const url =
+    process.env.DATABASE_URL ||
+    (await ask("Paste DATABASE_URL from Vercel (input hidden): ", true));
+  prisma = new PrismaClient({ datasources: { db: { url: url.replace(/^"|"$/g, "") } } });
+
+  const users = await prisma.user.findMany({ select: { email: true } });
+  console.log("Admin accounts:", users.map((u) => u.email).join(", ") || "none");
+  const email = (await ask(`Email [${users[0]?.email ?? ""}]: `)) || users[0]?.email;
+  if (!email) throw new Error("An email address is required.");
+
+  const password = await ask("New password, 12+ characters (hidden): ", true);
+  if (password.length < 12) throw new Error("Too short. Nothing was changed.");
+  if (password !== (await ask("Type it again (hidden): ", true)))
+    throw new Error("The two did not match. Nothing was changed.");
+
+  const passwordHash = await bcrypt.hash(password, 12);
+  await prisma.user.upsert({
+    where: { email },
+    update: { passwordHash },
+    create: { name: "Admin", email, passwordHash, role: "ADMIN" },
+  });
+  console.log(`Password set for ${email}.`);
+} catch (e) {
+  console.error(e.message);
+  process.exitCode = 1;
+} finally {
+  rl.close();
+  await prisma?.$disconnect();
 }
-
-main()
-  .catch((e) => {
-    console.error("SEED ERROR:", e);
-  })
-  .finally(async () => {
-    console.log("SEED FINISHED");
-    await prisma.$disconnect();
-    process.exit(0);
-  });
