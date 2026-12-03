@@ -29,7 +29,10 @@ try {
   const url =
     process.env.DATABASE_URL ||
     (await ask("Paste DATABASE_URL from Vercel (input hidden): ", true));
-  prisma = new PrismaClient({ datasources: { db: { url: url.replace(/^"|"$/g, "") } } });
+  const db = url.replace(/^DATABASE_URL=/, "").replace(/^["']|["']$/g, "");
+  if (!db.startsWith("mongo"))
+    throw new Error("What you pasted is not the database address (it starts with mongodb). Nothing was changed.");
+  prisma = new PrismaClient({ datasources: { db: { url: db } } });
 
   const users = await prisma.user.findMany({ select: { email: true } });
   console.log("Admin accounts:", users.map((u) => u.email).join(", ") || "none");
