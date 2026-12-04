@@ -1275,3 +1275,6 @@ img {
 .on-dark .disclosure-line {
   color: rgba(255, 255, 255, 0.65);
 }
+
+.form-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.form-note a { color: var(--text); border-bottom: 1px solid var(--brass); }
