@@ -14,6 +14,7 @@ const pages = [
   "/careers",
   "/insights",
   "/contact",
+  "/privacy",
   "/terms",
 ];
 

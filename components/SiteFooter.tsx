@@ -61,6 +61,7 @@ export default function SiteFooter() {
             All rights reserved.
           </span>
           <span className="footer-legal">
+            <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
           </span>
         </div>
