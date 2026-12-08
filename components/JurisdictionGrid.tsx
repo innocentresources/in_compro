@@ -15,13 +15,11 @@ export default function JurisdictionGrid() {
             <div className="country">{j.country}</div>
           </div>
           <div className="juris-body">
-            <div className="chips" style={{ marginTop: 0 }}>
+            <ul className="minerals">
               {j.commodities.map((c) => (
-                <span className="chip" key={c}>
-                  {c}
-                </span>
+                <li key={c}>{c}</li>
               ))}
-            </div>
+            </ul>
           </div>
         </article>
       ))}

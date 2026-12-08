@@ -545,22 +545,6 @@ img {
   padding: 24px 32px 32px;
   flex: 1;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.chip {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  color: var(--ink-3);
-  background: var(--ivory);
-}
 .stage {
   display: inline-flex;
   align-items: center;
@@ -1278,3 +1262,8 @@ img {
 
 .form-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .form-note a { color: var(--text); border-bottom: 1px solid var(--brass); }
+
+/* Commodities on jurisdiction cards: a dashed list */
+.minerals { list-style: none; }
+.minerals li { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; color: var(--ink-3); }
+.minerals li::before { content: ""; flex: none; width: 16px; height: 1px; background: var(--brass); transform: translateY(-5px); }
