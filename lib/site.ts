@@ -13,7 +13,7 @@ export type Jurisdiction = {
 export const jurisdictions: Jurisdiction[] = [
   {
     country: "Namibia",
-    commodities: ["Base metals", "Precious metals / rare earths"],
+    commodities: ["Base metals", "Precious metals (gold)", "Rare earths"],
     flag: ["#003580", "#D21034", "#009543"],
   },
   {

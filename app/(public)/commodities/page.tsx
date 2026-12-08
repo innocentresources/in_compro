@@ -5,7 +5,7 @@ import { commodities } from "@/lib/commodities";
 export const metadata: Metadata = {
   title: "Commodities",
   description:
-    "The commodity groups in the Innocent Resources portfolio: platinum group metals and chrome, rare earths, tin, tantalum and tungsten, precious stones and base metals.",
+    "The commodity groups in the Innocent Resources portfolio: platinum group metals and chrome, gold, rare earths, tin, tantalum and tungsten, precious stones and base metals.",
 };
 
 export default function CommoditiesPage() {

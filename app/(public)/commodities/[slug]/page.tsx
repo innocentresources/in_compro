@@ -25,6 +25,7 @@ export default async function CommodityPage({ params }: { params: Params }) {
   const c = find((await params).slug);
   if (!c) notFound();
   const post = c.related ? await getInsightBySlug(c.related) : null;
+  const other = c.seeAlso ? find(c.seeAlso) : null;
 
   return (
     <>
@@ -54,6 +55,11 @@ export default async function CommodityPage({ params }: { params: Params }) {
                 <li key={u}>{u}</li>
               ))}
             </ul>
+            {other && (
+              <Link href={`/commodities/${other.slug}`} className="link-arrow">
+                See also: {other.name} <span aria-hidden>→</span>
+              </Link>
+            )}
             {post && (
               <Link href={`/insights/${post.slug}`} className="link-arrow">
                 Related reading <span aria-hidden>→</span>

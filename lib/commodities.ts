@@ -11,6 +11,8 @@ export type Commodity = {
   countries: string[];
   /** Slug of a related Insights post, shown only if it is published. */
   related?: string;
+  /** Slug of a neighbouring commodity page. */
+  seeAlso?: string;
 };
 
 export const commodities: Commodity[] = [
@@ -31,6 +33,24 @@ export const commodities: Commodity[] = [
     ],
     countries: ["South Africa"],
     related: "platinum-outlook-a-2026-surplus-then-back-to-deficit-in-2027",
+  },
+  {
+    slug: "gold",
+    name: "Precious metals: gold",
+    summary: "A precious metal held as a store of value and used in jewellery and electronics.",
+    about: [
+      "Gold is a dense, soft precious metal that does not tarnish or corrode and conducts electricity well.",
+      "It is found mainly as native metal and in sulphide minerals, in hard-rock deposits such as quartz veins, and in river gravels known as placer or alluvial deposits.",
+    ],
+    uses: [
+      "Jewellery",
+      "Bars, coins and other investment",
+      "Central bank reserves",
+      "Electronic contacts and connectors",
+      "Dental and medical uses",
+    ],
+    countries: ["Namibia"],
+    seeAlso: "platinum-group-metals-and-chrome",
   },
   {
     slug: "rare-earth-elements",
