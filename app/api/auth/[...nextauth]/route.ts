@@ -2,6 +2,7 @@ import NextAuth, { type NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import { prisma } from "@/lib/prisma";
+import { clearFailures, isLocked, noteFailure } from "@/lib/loginThrottle";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -12,45 +13,33 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
 
-      async authorize(credentials) {
-      console.log("🔥 AUTHORIZE HIT");
-      console.log("EMAIL:", credentials?.email);
-          
-      if (!credentials?.email || !credentials?.password) {
-        console.log("❌ Missing credentials");
-        return null;
-      }
-    
-      const user = await prisma.user.findUnique({
-        where: { email: credentials.email },
-      });
-    
-      console.log("USER FOUND:", !!user);
-    
-      if (!user) return null;
-    
-      const valid = await bcrypt.compare(
-        credentials.password,
-        user.passwordHash
-      );
-    
-      console.log("PASSWORD VALID:", valid);
-    
-      if (!valid) return null;
-    
-      console.log("✅ AUTH SUCCESS");
-    
-      return {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-      };
-    }
+      // Never log emails or results here: server logs are not the place for them.
+      async authorize(credentials, req) {
+        if (!credentials?.email || !credentials?.password) return null;
 
+        const ip = String(req?.headers?.["x-forwarded-for"] ?? "").split(",")[0].trim();
+        const key = `${ip}|${credentials.email.toLowerCase()}`;
+        if (isLocked(key)) return null;
+
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email },
+        });
+        const valid =
+          !!user && (await bcrypt.compare(credentials.password, user.passwordHash));
+
+        if (!user || !valid) {
+          noteFailure(key);
+          return null;
+        }
+
+        clearFailures(key);
+        return { id: user.id, email: user.email, role: user.role };
+      },
     }),
   ],
 
-  session: { strategy: "jwt" },
+  // An admin sign-in lasts a working day, not the default 30 days.
+  session: { strategy: "jwt", maxAge: 8 * 60 * 60 },
 
   callbacks: {
     async jwt({ token, user }) {

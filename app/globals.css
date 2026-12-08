@@ -1306,3 +1306,36 @@ img {
 
 /* Phones hide the map labels, so crop away the space reserved for them */
 @media (max-width: 639px) { .africa-map { overflow: hidden; } .portfolio > .africa-map svg { width: 123.2%; } }
+
+/* Method stages: a three-step line */
+.stages { list-style: none; display: grid; gap: 28px; margin-top: 64px; padding: 0; }
+.stages li { position: relative; border-top: 1px solid var(--line); padding: 24px 24px 0 0; }
+.stages li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.stages b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+.stages p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; max-width: 34ch; }
+@media (min-width: 760px) { .stages { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+
+/* Commodity pages */
+.commodity-list { border-top: 1px solid var(--line); }
+.commodity-row { display: grid; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.commodity-row h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; }
+.commodity-row p { color: var(--muted); }
+.commodity-row .where { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-dark); }
+.commodity-row .go { display: none; font-size: 20px; transition: transform 0.2s; }
+.commodity-row:hover .go { transform: translateX(6px); }
+@media (min-width: 900px) {
+  .commodity-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.7fr) 24px; }
+  .commodity-row .go { display: block; }
+}
+.dash-list.uses { margin: 16px 0 32px; }
+.dash-list.uses li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.commodity-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.commodity-links span { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.commodity-links a { border-bottom: 1px solid var(--line); }
+.commodity-links a:hover { border-color: var(--ink); }
+
+/* One or two cards: keep card width, do not stretch across the page */
+@media (min-width: 640px) {
+  .juris-grid.juris-some { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .juris-grid.juris-some > .juris, .juris-grid.juris-some > .juris:nth-child(n + 4) { grid-column: auto; }
+}

@@ -172,36 +172,52 @@ export default async function HomePage() {
 
       {/* Approach */}
       <section className="section paper">
-        <div className="wrap split top">
-          <div className="reveal">
-            <span className="eyebrow">Our approach</span>
-            <h2 className="h2">
-              From early-stage exploration to potential production.
-            </h2>
-            <div className="prose">
-              <p>
-                The company works under governance frameworks, safety standards
-                and transparent stakeholder engagement at every stage.
-              </p>
+        <div className="wrap">
+          <div className="split top">
+            <div className="reveal">
+              <span className="eyebrow">Our approach</span>
+              <h2 className="h2">
+                From early-stage exploration to potential production.
+              </h2>
+              <div className="prose">
+                <p>
+                  The company works under governance frameworks, safety standards
+                  and transparent stakeholder engagement at every stage.
+                </p>
+              </div>
             </div>
+            <ul className="list-clean reveal">
+              <li>
+                <span>01</span>Disciplined capital allocation and project
+                evaluation
+              </li>
+              <li>
+                <span>02</span>Emphasis on safety, compliance and risk
+                management
+              </li>
+              <li>
+                <span>03</span>ESG principles built into operational decisions
+              </li>
+              <li>
+                <span>04</span>Long-term relationships with host communities and
+                regulators
+              </li>
+            </ul>
           </div>
-          <ul className="list-clean reveal">
+          <ol className="stages reveal">
             <li>
-              <span>01</span>Disciplined capital allocation and project
-              evaluation
+              <b>Exploration</b>
+              <p>Identifying and evaluating mineral prospects.</p>
             </li>
             <li>
-              <span>02</span>Emphasis on safety, compliance and risk
-              management
+              <b>Development</b>
+              <p>Testing and planning what the evidence supports before mining.</p>
             </li>
             <li>
-              <span>03</span>ESG principles built into operational decisions
+              <b>Operations</b>
+              <p>Open-cast mining and beneficiation under safety standards.</p>
             </li>
-            <li>
-              <span>04</span>Long-term relationships with host communities and
-              regulators
-            </li>
-          </ul>
+          </ol>
         </div>
       </section>
 

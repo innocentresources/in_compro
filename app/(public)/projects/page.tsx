@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Portfolio from "@/components/Portfolio";
+import { commodities } from "@/lib/commodities";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -30,6 +31,15 @@ export default function ProjectsPage() {
               <h2 className="h2">By jurisdiction.</h2>
             </div>
           </Portfolio>
+          <nav className="commodity-links" aria-label="Commodity background">
+            <span>Read about</span>
+            {commodities.map((c) => (
+              <Link href={`/commodities/${c.slug}`} key={c.slug}>
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+
           <p className="disclosure-line">
             This website does not publish resource estimates, exploration results, production or revenue figures.
           </p>

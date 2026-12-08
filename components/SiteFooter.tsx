@@ -25,6 +25,7 @@ export default function SiteFooter() {
             <ul>
               <li><Link href="/company">Company</Link></li>
               <li><Link href="/projects">Projects</Link></li>
+              <li><Link href="/commodities">Commodities</Link></li>
               <li><Link href="/sustainability">Sustainability</Link></li>
               <li><Link href="/governance">Governance</Link></li>
               <li><Link href="/careers">Careers</Link></li>
