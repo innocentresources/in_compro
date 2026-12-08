@@ -1,11 +1,12 @@
-import { jurisdictions } from "@/lib/site";
+import { jurisdictions, slugOf } from "@/lib/site";
 
 /** One card per jurisdiction, topped with a three-colour band from its national flag. */
-export default function JurisdictionGrid() {
+export default function JurisdictionGrid({ only }: { only?: string[] }) {
+  const shown = only ? jurisdictions.filter((j) => only.includes(j.country)) : jurisdictions;
   return (
-    <div className="juris-grid reveal">
-      {jurisdictions.map((j) => (
-        <article className="juris" key={j.country}>
+    <div className={`juris-grid reveal${only ? " juris-some" : ""}`}>
+      {shown.map((j) => (
+        <article className="juris" key={j.country} data-c={slugOf(j.country)}>
           <div className="flag-band" aria-hidden>
             {j.flag.map((c) => (
               <span key={c} style={{ background: c }} />
@@ -15,13 +16,11 @@ export default function JurisdictionGrid() {
             <div className="country">{j.country}</div>
           </div>
           <div className="juris-body">
-            <div className="chips" style={{ marginTop: 0 }}>
+            <ul className="dash-list">
               {j.commodities.map((c) => (
-                <span className="chip" key={c}>
-                  {c}
-                </span>
+                <li key={c}>{c}</li>
               ))}
-            </div>
+            </ul>
           </div>
         </article>
       ))}

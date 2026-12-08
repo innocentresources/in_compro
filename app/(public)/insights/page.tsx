@@ -66,10 +66,12 @@ export default async function InsightsPage({
               {items.map((item) => (
                 <article className="post" key={item.slug}>
                   <div className="thumb">
-                    {item.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={item.image} alt="" />
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image || "/mark-white.svg"}
+                      alt=""
+                      className={item.image ? undefined : "thumb-mark"}
+                    />
                   </div>
                   <div className="body">
                     <span className="cat">{labelFor(item.category)}</span>

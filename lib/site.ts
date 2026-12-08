@@ -13,7 +13,7 @@ export type Jurisdiction = {
 export const jurisdictions: Jurisdiction[] = [
   {
     country: "Namibia",
-    commodities: ["Base metals", "Precious metals / rare earths"],
+    commodities: ["Base metals", "Precious metals (gold)", "Rare earths"],
     flag: ["#003580", "#D21034", "#009543"],
   },
   {
@@ -52,3 +52,6 @@ export const contact = {
   hotlineTel: "+27799190205",
   linkedin: "https://www.linkedin.com/company/innocent-resources-corporation/",
 };
+
+/** "South Africa" -> "south-africa"; links a country card to its shape on the map. */
+export const slugOf = (name: string) => name.toLowerCase().replace(/\s+/g, "-");

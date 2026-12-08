@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import JurisdictionGrid from "@/components/JurisdictionGrid";
-import AfricaMap from "@/components/AfricaMap";
+import Portfolio from "@/components/Portfolio";
+import { commodities } from "@/lib/commodities";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -25,15 +25,20 @@ export default function ProjectsPage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="split">
+          <Portfolio>
             <div className="reveal">
               <span className="eyebrow">Portfolio</span>
               <h2 className="h2">By jurisdiction.</h2>
             </div>
-            <AfricaMap className="reveal" />
-          </div>
-
-          <JurisdictionGrid />
+          </Portfolio>
+          <nav className="commodity-links" aria-label="Commodity background">
+            <span>Read about</span>
+            {commodities.map((c) => (
+              <Link href={`/commodities/${c.slug}`} key={c.slug}>
+                {c.name}
+              </Link>
+            ))}
+          </nav>
 
           <p className="disclosure-line">
             This website does not publish resource estimates, exploration results, production or revenue figures.

@@ -70,10 +70,8 @@ export default function SustainabilityPage() {
               </div>
             ))}
           </div>
-          <p className="notice reveal" style={{ marginTop: 24 }}>
-            <strong>Reporting.</strong> This website does not yet publish
-            sustainability metrics, audits or certifications. Any such
-            information will be added only once it can be verified.
+          <p className="disclosure-line reveal">
+            This website does not yet publish sustainability metrics, audits or certifications.
           </p>
         </div>
       </section>

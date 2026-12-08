@@ -1,8 +1,7 @@
 import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import JurisdictionGrid from "@/components/JurisdictionGrid";
-import AfricaMap from "@/components/AfricaMap";
+import Portfolio from "@/components/Portfolio";
 import { getPublishedInsights, labelFor } from "@/lib/getInsights";
 
 // Insights come from the database; refresh the Home page every 5 minutes.
@@ -148,7 +147,15 @@ export default async function HomePage() {
       {/* Portfolio */}
       <section className="section">
         <div className="wrap">
-          <div className="split">
+          <Portfolio
+            after={
+              <div style={{ marginTop: 32 }}>
+                <Link href="/projects" className="link-arrow">
+                  Explore the portfolio <span aria-hidden>→</span>
+                </Link>
+              </div>
+            }
+          >
             <div className="reveal">
               <span className="eyebrow">Portfolio</span>
               <h2 className="h2" style={{ maxWidth: "22ch" }}>
@@ -159,51 +166,58 @@ export default async function HomePage() {
                 in focus are shown for each country.
               </p>
             </div>
-            <AfricaMap className="reveal" />
-          </div>
-
-          <JurisdictionGrid />
-
-          <p style={{ marginTop: 32 }} className="reveal">
-            <Link href="/projects" className="link-arrow">
-              Explore the portfolio <span aria-hidden>→</span>
-            </Link>
-          </p>
+          </Portfolio>
         </div>
       </section>
 
       {/* Approach */}
       <section className="section paper">
-        <div className="wrap split top">
-          <div className="reveal">
-            <span className="eyebrow">Our approach</span>
-            <h2 className="h2">
-              From early-stage exploration to potential production.
-            </h2>
-            <div className="prose">
-              <p>
-                The company works under governance frameworks, safety standards
-                and transparent stakeholder engagement at every stage.
-              </p>
+        <div className="wrap">
+          <div className="split top">
+            <div className="reveal">
+              <span className="eyebrow">Our approach</span>
+              <h2 className="h2">
+                From early-stage exploration to potential production.
+              </h2>
+              <div className="prose">
+                <p>
+                  The company works under governance frameworks, safety standards
+                  and transparent stakeholder engagement at every stage.
+                </p>
+              </div>
             </div>
+            <ul className="list-clean reveal">
+              <li>
+                <span>01</span>Disciplined capital allocation and project
+                evaluation
+              </li>
+              <li>
+                <span>02</span>Emphasis on safety, compliance and risk
+                management
+              </li>
+              <li>
+                <span>03</span>ESG principles built into operational decisions
+              </li>
+              <li>
+                <span>04</span>Long-term relationships with host communities and
+                regulators
+              </li>
+            </ul>
           </div>
-          <ul className="list-clean reveal">
+          <ol className="stages reveal">
             <li>
-              <span>01</span>Disciplined capital allocation and project
-              evaluation
+              <b>Exploration</b>
+              <p>Identifying and evaluating mineral prospects.</p>
             </li>
             <li>
-              <span>02</span>Emphasis on safety, compliance and risk
-              management
+              <b>Development</b>
+              <p>Testing and planning what the evidence supports before mining.</p>
             </li>
             <li>
-              <span>03</span>ESG principles built into operational decisions
+              <b>Operations</b>
+              <p>Open-cast mining and beneficiation under safety standards.</p>
             </li>
-            <li>
-              <span>04</span>Long-term relationships with host communities and
-              regulators
-            </li>
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -218,12 +232,14 @@ export default async function HomePage() {
             <div className="post-grid reveal">
               {latest.map((item) => (
                 <article className="post" key={item.slug}>
-                  {item.image && (
-                    <div className="thumb">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt="" />
-                    </div>
-                  )}
+                  <div className="thumb">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image || "/mark-white.svg"}
+                      alt=""
+                      className={item.image ? undefined : "thumb-mark"}
+                    />
+                  </div>
                   <div className="body">
                     <span className="cat">{labelFor(item.category)}</span>
                     <h3>

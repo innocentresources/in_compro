@@ -60,12 +60,17 @@ export default function CompanyPage() {
             <h2 className="h2">
               Projects advanced from exploration through to operations.
             </h2>
+            <dl className="meta-list">
+              <div><dt>Head office</dt><dd>Sandton, South Africa</dd></div>
+              <div><dt>Footprint</dt><dd>Five jurisdictions across Africa</dd></div>
+              <div><dt>Focus</dt><dd>Critical minerals</dd></div>
+              <div><dt>Stages</dt><dd>Exploration to operations</dd></div>
+            </dl>
           </div>
           <div className="reveal">
             <div className="prose">
               <p>
-                Innocent Resources Corporation Limited operates across Southern
-                Africa, advancing projects from exploration through operational
+                Innocent Resources Corporation Limited operates across Africa, advancing projects from exploration through operational
                 deployment. Its activities combine modern technologies,
                 environmental safeguards and governance frameworks.
               </p>
@@ -104,10 +109,13 @@ export default function CompanyPage() {
             </div>
             <div className="cell">
               <span className="num">Values</span>
-              <p style={{ color: "var(--text)", fontSize: "1.05rem" }}>
-                Integrity, stewardship, innovation, community partnership and
-                safety.
-              </p>
+              <ul className="dash-list" style={{ marginTop: 12 }}>
+                <li>Integrity</li>
+                <li>Stewardship</li>
+                <li>Innovation</li>
+                <li>Community partnership</li>
+                <li>Safety</li>
+              </ul>
             </div>
           </div>
           <p style={{ marginTop: 32 }} className="reveal">
