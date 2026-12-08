@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { siteUrl } from "@/lib/site";
 
 const topics = [
   "General enquiry",
@@ -27,6 +28,8 @@ export default function ContactForm() {
       />
       <input type="hidden" name="subject" value={`${topic} (website)`} />
       <input type="hidden" name="from_name" value="Website contact form" />
+      {/* Web3Forms sends the visitor here after a successful message */}
+      <input type="hidden" name="redirect" value={`${siteUrl}/thank-you`} />
       <input
         type="checkbox"
         name="botcheck"
