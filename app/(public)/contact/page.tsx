@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import LinkedInCard from "@/components/LinkedInCard";
 import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function ContactPage() {
                 </dd>
               </div>
             </dl>
+            <LinkedInCard />
           </div>
 
           <ContactForm />
