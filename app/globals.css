@@ -1214,14 +1214,6 @@ img {
   stroke: var(--ivory);
   stroke-width: 0.8;
 }
-.africa-map figcaption {
-  margin-top: 12px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: right;
-}
 @media (max-width: 899px) {
   .africa-map {
     justify-self: start;
@@ -1263,7 +1255,54 @@ img {
 .form-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .form-note a { color: var(--text); border-bottom: 1px solid var(--brass); }
 
-/* Commodities on jurisdiction cards: a dashed list */
-.minerals { list-style: none; }
-.minerals li { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; color: var(--ink-3); }
-.minerals li::before { content: ""; flex: none; width: 16px; height: 1px; background: var(--brass); transform: translateY(-5px); }
+
+/* Dashed list: commodities on cards, company values */
+.dash-list { list-style: none; }
+.dash-list li { display: flex; align-items: baseline; gap: 14px; padding: 4px 0; color: var(--ink-3); }
+.dash-list li::before { content: ""; flex: none; width: 16px; height: 1px; background: var(--brass); transform: translateY(-5px); }
+
+/* Portfolio: cards beside a labelled map */
+.portfolio { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }
+.portfolio .juris-grid { gap: 16px; margin-top: 32px; }
+.portfolio .juris-head { padding: 22px 24px 16px; }
+.portfolio .juris-head .country { font-size: 1.65rem; }
+.portfolio .juris-body { padding: 16px 24px 22px; }
+.portfolio .dash-list li { font-size: 15.5px; gap: 12px; }
+.portfolio > .africa-map { width: 100%; max-width: 620px; justify-self: center; }
+@media (min-width: 640px) {
+  .portfolio .juris-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio .juris-grid > .juris { grid-column: auto; }
+  .portfolio .juris-grid > .juris:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .portfolio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .portfolio > .africa-map { position: sticky; top: 104px; margin-top: 40px; }
+}
+.africa-map .am-on, .am-label { transition: fill 0.2s, opacity 0.2s; }
+.am-label line { stroke: var(--brass); stroke-width: 1; }
+.am-label circle { fill: var(--ivory); stroke: var(--brass); stroke-width: 1.5; }
+.am-label text { font-family: var(--serif); font-size: 22px; fill: var(--ink); }
+@media (max-width: 639px) { .am-label { display: none; } }
+.portfolio:has(.juris[data-c="namibia"]:hover) .am-on:not([data-c="namibia"]) { fill: #bcbcbc; }
+.portfolio:has(.juris[data-c="namibia"]:hover) .am-label:not([data-c="namibia"]) { opacity: 0.25; }
+.portfolio:has(.juris[data-c="south-africa"]:hover) .am-on:not([data-c="south-africa"]) { fill: #bcbcbc; }
+.portfolio:has(.juris[data-c="south-africa"]:hover) .am-label:not([data-c="south-africa"]) { opacity: 0.25; }
+.portfolio:has(.juris[data-c="botswana"]:hover) .am-on:not([data-c="botswana"]) { fill: #bcbcbc; }
+.portfolio:has(.juris[data-c="botswana"]:hover) .am-label:not([data-c="botswana"]) { opacity: 0.25; }
+.portfolio:has(.juris[data-c="rwanda"]:hover) .am-on:not([data-c="rwanda"]) { fill: #bcbcbc; }
+.portfolio:has(.juris[data-c="rwanda"]:hover) .am-label:not([data-c="rwanda"]) { opacity: 0.25; }
+.portfolio:has(.juris[data-c="malawi"]:hover) .am-on:not([data-c="malawi"]) { fill: #bcbcbc; }
+.portfolio:has(.juris[data-c="malawi"]:hover) .am-label:not([data-c="malawi"]) { opacity: 0.25; }
+
+/* Cards without a photo show the company mark */
+.post .thumb img.thumb-mark { position: absolute; inset: 0; margin: auto; width: 34%; height: auto; object-fit: contain; opacity: 0.45; }
+.post:hover .thumb img.thumb-mark { transform: none; }
+
+/* The "outline" class name also picks up a utility outline; keep it for keyboard focus only */
+.btn.outline:not(:focus-visible) { outline: 0; }
+
+/* Break long entries evenly, e.g. "Precious metals / | rare earths" */
+.dash-list li { text-wrap: balance; }
+
+/* Phones hide the map labels, so crop away the space reserved for them */
+@media (max-width: 639px) { .africa-map { overflow: hidden; } .portfolio > .africa-map svg { width: 123.2%; } }

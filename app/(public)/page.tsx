@@ -1,8 +1,7 @@
 import { photos } from "@/components/Photo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import JurisdictionGrid from "@/components/JurisdictionGrid";
-import AfricaMap from "@/components/AfricaMap";
+import Portfolio from "@/components/Portfolio";
 import { getPublishedInsights, labelFor } from "@/lib/getInsights";
 
 // Insights come from the database; refresh the Home page every 5 minutes.
@@ -148,7 +147,15 @@ export default async function HomePage() {
       {/* Portfolio */}
       <section className="section">
         <div className="wrap">
-          <div className="split">
+          <Portfolio
+            after={
+              <div style={{ marginTop: 32 }}>
+                <Link href="/projects" className="link-arrow">
+                  Explore the portfolio <span aria-hidden>→</span>
+                </Link>
+              </div>
+            }
+          >
             <div className="reveal">
               <span className="eyebrow">Portfolio</span>
               <h2 className="h2" style={{ maxWidth: "22ch" }}>
@@ -159,16 +166,7 @@ export default async function HomePage() {
                 in focus are shown for each country.
               </p>
             </div>
-            <AfricaMap className="reveal" />
-          </div>
-
-          <JurisdictionGrid />
-
-          <p style={{ marginTop: 32 }} className="reveal">
-            <Link href="/projects" className="link-arrow">
-              Explore the portfolio <span aria-hidden>→</span>
-            </Link>
-          </p>
+          </Portfolio>
         </div>
       </section>
 
@@ -218,12 +216,14 @@ export default async function HomePage() {
             <div className="post-grid reveal">
               {latest.map((item) => (
                 <article className="post" key={item.slug}>
-                  {item.image && (
-                    <div className="thumb">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt="" />
-                    </div>
-                  )}
+                  <div className="thumb">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image || "/mark-white.svg"}
+                      alt=""
+                      className={item.image ? undefined : "thumb-mark"}
+                    />
+                  </div>
                   <div className="body">
                     <span className="cat">{labelFor(item.category)}</span>
                     <h3>
