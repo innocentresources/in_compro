@@ -170,14 +170,29 @@ export default function CompanyPage() {
           <div className="reveal">
             <div className="prose">
               <p>
+                The company welcomes discussions with prospective partners and
+                investors.
+              </p>
+              <p>
                 For general enquiries, partnerships or operational matters,
                 contact the head office in Sandton.
               </p>
             </div>
-            <p style={{ marginTop: 32 }}>
+            <p
+              style={{
+                marginTop: 32,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "16px 32px",
+              }}
+            >
               <Link href="/contact" className="btn outline">
                 Contact details
               </Link>
+              <a href="/company-profile.pdf" className="link-arrow" target="_blank" rel="noopener">
+                Download company profile (PDF) <span aria-hidden>↓</span>
+              </a>
             </p>
           </div>
         </div>

@@ -11,9 +11,7 @@ All photographs are illustrative stock images. They are not company sites or ass
 | public/img/hdr-careers.jpg (cropped from the original) | Hans-Jurgen Mager | Unsplash | Unsplash License | Careers (page header) |
 | public/img/canyon-sunset.jpg | Andrew Svk | Unsplash | Unsplash License | Home (photo band); Projects (page header, cropped as hdr-projects.jpg) |
 | public/img/dune-curve.jpg | Chris Stenger | Unsplash | Unsplash License | Company (page header) |
-| public/img/quarry-mpumalanga.jpg | Mukovhe Mavhungu | Unsplash | Unsplash License | UNUSED (Hitachi/Volvo branding visible) |
 
 Unsplash License: https://unsplash.com/license (free commercial use, attribution appreciated, not required).
 
 Notes
-- public/hero-bg.jpg (gravel texture, copied from the original repo, licence unknown) is no longer referenced by any page. Delete it, or confirm its source and licence.
