@@ -48,6 +48,11 @@ export default function SiteFooter() {
                 Site safety hotline:{" "}
                 <a href="tel:+27799190205">+27 79 919 0205</a>
               </li>
+              <li>
+                <a href="/company-profile.pdf" target="_blank" rel="noopener">
+                  Company profile (PDF)
+                </a>
+              </li>
               <li className="li-pop">
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
                   LinkedIn
