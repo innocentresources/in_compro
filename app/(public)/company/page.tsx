@@ -170,6 +170,10 @@ export default function CompanyPage() {
           <div className="reveal">
             <div className="prose">
               <p>
+                The company welcomes discussions with prospective partners and
+                investors.
+              </p>
+              <p>
                 For general enquiries, partnerships or operational matters,
                 contact the head office in Sandton.
               </p>
